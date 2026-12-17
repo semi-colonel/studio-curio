@@ -100,6 +100,8 @@ body:not([data-theme="terminal"]) header {border-color:#929b96}
 figure,.studio,.order {box-shadow:inset -2px -2px #7a807b,inset 2px 2px #fff,6px 7px #151e2633}
 .hero-link {border-color:var(--edge);box-shadow:2px 2px #151e2655}
 @media(max-width:550px) {header{height:auto;min-height:68px;gap:10px;flex-wrap:wrap;padding-block:9px}nav{gap:12px}}
+header,main,footer {width:80%;max-width:none;padding-inline:0;margin-inline:auto}
+@media(max-width:700px) {header,main,footer {width:calc(100% - 32px)}}
 </style>
 <div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand"><span aria-hidden="true">◎</span>Studio Curio</div><nav><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
 <main>
