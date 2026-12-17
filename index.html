@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Preview a custom optical disc and prepare an Instagram order.">
+<title>Studio Curio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151614;color:#f5f2e9;font:16px/1.5 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit}header,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(20px,5vw,76px)}header{display:flex;justify-content:space-between;align-items:center;height:80px;border-bottom:1px solid #34352e}.brand{font-weight:750;letter-spacing:-.04em;font-size:23px}.brand span{color:#d9ff66;margin-right:8px}header a{font-size:14px;text-underline-offset:5px}.intro{padding:42px 0 30px}.intro h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(51px,8vw,108px);line-height:.96;letter-spacing:-.078em;margin:0 0 16px}.intro p{color:#c4c4b7;margin:0}.studio{display:grid;grid-template-columns:minmax(300px, .85fr) minmax(0,1.45fr);border:1px solid #393b33;border-radius:18px;overflow:hidden}.controls{background:#20211d;padding:clamp(20px,3vw,37px)}h2{font-size:22px;margin:0 0 14px;letter-spacing:-.04em}.drop{width:100%;min-height:109px;border:1px dashed #777b67;border-radius:12px;background:#282a22;color:#f5f2e9;display:grid;place-content:center;gap:3px;text-align:center;padding:12px}.drop strong{color:#d9ff66}.drop small,.muted,output{color:#bfc0b2}.drop.over,.drop:hover{background:#343922;border-color:#d9ff66}.uploads{display:flex;flex-wrap:wrap;gap:8px}.uploads:not(:empty){margin-top:12px}.thumb{padding:3px;border-radius:8px;border:1px solid #66685b;background:#151614}.thumb[aria-pressed=true]{border-color:#d9ff66}.thumb img{width:40px;height:40px;display:block;object-fit:cover;border-radius:4px}.row{margin-top:19px}.row label,.label{display:flex;justify-content:space-between;font-size:14px;font-weight:650;margin-bottom:6px}.options{display:flex;gap:8px}.options button,.reset{background:transparent;border:1px solid #57594d;border-radius:8px;color:#f5f2e9;padding:6px 12px;font-size:14px}.options button[aria-pressed=true]{background:#d9ff66;color:#1f2315;border-color:#d9ff66}input[type=range]{width:100%;margin:4px 0;accent-color:#d9ff66}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.export{background:#d9ff66;color:#1d2410;padding:9px 13px;border:0;border-radius:8px;font-weight:750;font-size:14px}.preview{background:radial-gradient(ellipse at 50% 48%,#32372b,#191b17 74%);padding:20px 24px 16px;display:flex;min-width:0;flex-direction:column;justify-content:space-between}.preview h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#d9ff66;margin:0}.preview canvas{display:block;width:min(100%,470px);height:auto;align-self:center;filter:drop-shadow(0 18px 16px #0009);touch-action:none;cursor:grab}.preview canvas:active{cursor:grabbing}.preview p{margin:5px 0 0;font-size:13px;color:#cfcec1;text-align:center}.status{margin:7px 0 0;font-size:13px;color:#e4bfa5}.status:empty{display:none}footer{padding-block:18px;color:#bfc0b2;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f5f2e9;outline-offset:4px}@media(max-width:700px){.studio{grid-template-columns:1fr}.preview{grid-row:1}.preview canvas{width:min(83%,350px)}header{height:62px}.intro{padding:30px 0 24px}}
+.order{margin-top:22px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);gap:clamp(20px,4vw,54px);border:1px solid #393b33;border-radius:18px;background:#20211d;padding:clamp(20px,3vw,37px)}.order p{margin:0 0 13px}.order .price{font-weight:750;font-size:32px;color:#d9ff66}.price span,.order label span{font-size:14px;font-weight:400;color:#bfc0b2}.order form{display:grid;justify-items:start;gap:8px}.order label{font-size:14px;font-weight:650}.order input,.order textarea{border:1px solid #57594d;border-radius:8px;color:#f5f2e9;background:#151614;padding:8px 10px;font:inherit}.order textarea{width:100%;resize:vertical}.order input{width:min(100%,220px)}@media(max-width:700px){.order{grid-template-columns:1fr}}
+
+:root{color-scheme:light}
+body{background:#f2eee4;color:#231e1b}
+.mast{background:#782a25;color:#fff4e6;text-align:center;font:700 12px/1.4 monospace;letter-spacing:.17em;padding:9px}
+header{height:69px;border-color:#bbb0a0}
+.brand{font-family:Georgia,serif;font-size:26px}
+.brand span,.drop strong,.preview h2{color:#782a25}
+nav{display:flex;gap:20px}
+.intro{min-height:525px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:45px 0}
+.intro .eyebrow,figcaption{font:700 13px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase;color:#782a25}
+.intro h1{margin:14px 0 20px}
+.intro p,.muted,output,.drop small{color:#51483f}
+.intro p{max-width:440px}
+.hero-link{display:inline-block;margin-top:22px;text-decoration:none}
+figure{margin:0;padding:32px 25px 15px;background:#252323;border:8px solid #e0d6c5}
+figcaption{color:#eee1cd;text-align:center;margin-top:24px}
+.case{position:relative;max-width:420px;margin:auto;aspect-ratio:1.13;border:2px solid #aaa5a3;background:linear-gradient(142deg,#676363,#2d2a2b 65%,#56504e);box-shadow:inset 0 0 0 4px #ffffff29,9px 16px 20px #0009;transform:rotate(-4deg);display:grid;place-items:center}
+.case:after{position:absolute;inset:0 auto 0 0;width:10%;content:'';background:repeating-linear-gradient(90deg,#ffffff13 0 1px,#0003 1px 3px);border-right:1px solid #fff5}
+.case canvas{width:87%;height:auto;margin-left:8%;filter:drop-shadow(3px 5px 5px #000a)}
+.studio,.order,.controls,.preview{border-color:#b9ae9e;border-radius:0}
+.controls,.order{background:#e8dfd0}
+.preview{background:radial-gradient(ellipse,#f9f5ed,#d9cebd)}
+.preview p,footer{color:#51483f}
+.drop,.drop.over,.drop:hover,.order input,.order textarea{background:#f7f0e4;color:#231e1b;border-color:#9c8d7d}
+.options button,.reset{color:#231e1b;border-color:#9c8d7d}
+.export,.options button[aria-pressed=true]{background:#782a25;color:#fff6e8;border-color:#782a25}
+input[type=range]{accent-color:#782a25}.status{color:#782a25}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#782a25}
+@media(max-width:700px){.intro{grid-template-columns:1fr;min-height:auto;gap:24px;padding:32px 0}.intro h1{font-size:clamp(58px,15vw,88px)}figure{padding:22px 22px 12px}}
+</style>
+<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand"><span aria-hidden="true">◎</span>Studio Curio</div><nav><a href="#studio">Preview</a><a href="#order">Ordering</a></nav></header>
+<main>
+<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Art on the<br>shiny side.</h1><p>Your photo, sketch or original cover art, burned into the reflective data side of a disc and housed in a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure><div class="case"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><figcaption>Concept mockup · clear jewel case</figcaption></figure></section>
+<section class="studio" id="studio">
+<div class="controls">
+<h2>Make it yours</h2>
+<button class="drop" id="drop" type="button"><strong>Drop images or browse files</strong><small>PNG, JPEG or WebP · up to 20 MB each</small></button>
+<input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<p class="status" id="status" role="status"></p>
+<div class="uploads" id="uploads" aria-label="Inspiration images"></div>
+<div class="row"><div class="label" id="finish-label">Preview lighting</div><div class="options" role="group" aria-labelledby="finish-label"><button id="silver" aria-pressed="true">Silver</button><button id="gold" aria-pressed="false">Warm light</button></div></div>
+<div class="row"><label for="zoom">Zoom <output id="zoom-value">100%</output></label><input type="range" id="zoom" min="100" max="260" value="100"></div>
+<div class="row"><label for="contrast">Contrast <output id="contrast-value">100%</output></label><input type="range" id="contrast" min="60" max="220" value="100"></div>
+<div class="actions"><button class="export" id="export">Download PNG</button><button class="reset" id="reset">Reset preview</button></div>
+</div>
+<div class="preview"><h2>Live disc preview</h2><canvas id="disc" width="1000" height="1000" role="img" aria-label="Preview of artwork burned onto a reflective disc"></canvas><p>Drag to position your artwork. The visible pattern changes with the light.</p></div>
+</section>
+<section id="order" class="order" aria-labelledby="order-title">
+<div>
+<h2 id="order-title">Custom disc in a clear jewel case</h2>
+
+<p class="muted">Artwork on the reflective side, packed in a clear jewel case. This is a sample storefront.</p>
+</div>
+<div>
+<h2>Prepare an order enquiry</h2>
+<p class="muted">Copy your message and attach your artwork or downloaded preview when ordering opens.</p>
+<form id="order-form">
+<label for="pin">Delivery PIN code <span>(optional)</span></label>
+<input id="pin" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" title="Enter a six-digit Indian PIN code" placeholder="6-digit PIN code">
+<label for="message">Order message</label>
+<textarea id="message" rows="4" readonly></textarea>
+<button class="export" type="submit">Copy order message</button>
+<p class="status" role="status" id="order-status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer>Artwork stays in your browser until you choose to share it.</footer>
+<script>
+const get = id => document.getElementById(id);
+const canvas = get('disc');
+const ctx = canvas.getContext('2d');
+const artwork = document.createElement('canvas');
+artwork.width = artwork.height = 1000;
+const ink = artwork.getContext('2d', {willReadFrequently:true});
+const images = [];
+const palette = {gold:['#fae5ad','#b78c46','#e0be75'],silver:['#eee8e0','#9babae','#dbcdca']};
+let selected = null;
+let finish = 'silver';
+let offsetX = 0;
+let offsetY = 0;
+let pointer = null;
+let renderPending = false;
+
+function ring() {
+  const path = new Path2D();
+  path.arc(500,500,474,0,2*Math.PI);
+  path.moveTo(560,500);
+  path.arc(500,500,60,0,2*Math.PI);
+  return path;
+}
+function sampleArt() {
+  ink.strokeStyle = '#25221a';
+  ink.lineWidth = 2.8;
+  for (let line = 0; line < 64; line++) {
+    ink.beginPath();
+    for (let x = 0; x <= 1000; x += 5) {
+      const y = 320 + line * 9 + Math.sin(x/115 + line/12) * (43 + line*1.7) + Math.cos(x/232 - line/17)*74;
+      if (x === 0) ink.moveTo(x,y);
+      else ink.lineTo(x,y);
+    }
+    ink.stroke();
+  }
+  ink.fillStyle = '#33281b';
+  ink.textAlign = 'center';
+  ink.font = 'bold 67px Georgia';
+  ink.fillText('AFTERIMAGE',500,237);
+  ink.font = '20px system-ui';
+  ink.fillText('O P T I C A L   S E S S I O N S',500,276);
+}
+function draw() {
+  ctx.clearRect(0,0,1000,1000);
+  const shape = ring();
+  ctx.save();
+  ctx.clip(shape,'evenodd');
+  const gradient = ctx.createLinearGradient(165,20,825,975);
+  palette[finish].forEach((color,i) => gradient.addColorStop(i/2,color));
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,1000,1000);
+  ink.clearRect(0,0,1000,1000);
+  if (selected) {
+    const photo = selected.photo;
+    const scale = Math.max(950/photo.width,950/photo.height) * get('zoom').value / 100;
+    const width = photo.width * scale;
+    const height = photo.height * scale;
+    ink.drawImage(photo,500-width/2+offsetX,500-height/2+offsetY,width,height);
+    const pixels = ink.getImageData(0,0,1000,1000);
+    const contrast = get('contrast').value / 100;
+    for (let i=0; i<pixels.data.length; i+=4) {
+      const light = 0.2126*pixels.data[i]+0.7152*pixels.data[i+1]+0.0722*pixels.data[i+2];
+      const tone = Math.max(0,Math.min(255,(light-128)*contrast+128));
+      pixels.data[i] = 37;
+      pixels.data[i+1] = 29;
+      pixels.data[i+2] = 19;
+      pixels.data[i+3] *= 0.88 * (1-tone/255);
+    }
+    ink.putImageData(pixels,0,0);
+  } else sampleArt();
+  ctx.drawImage(artwork,0,0);
+  for (const [radius, opacity, width] of [[472,.65,3],[460,.25,2],[109,.35,2],[88,.45,2],[62,.85,5]]) {
+    ctx.beginPath();
+    ctx.arc(500,500,radius,0,2*Math.PI);
+    ctx.strokeStyle = 'rgba(255,255,255,'+opacity+')';
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function update() {
+  get('zoom-value').textContent = get('zoom').value+'%';
+  updateMessage();
+  get('contrast-value').textContent = get('contrast').value+'%';
+  if (renderPending) return;
+  renderPending = true;
+  requestAnimationFrame(() => {renderPending = false; draw();});
+}
+function resetPosition() {
+  offsetX = offsetY = 0;
+  get('zoom').value = get('contrast').value = 100;
+}
+function select(item) {
+  selected = item;
+  resetPosition();
+  images.forEach(image => image.button.setAttribute('aria-pressed', String(image === item)));
+  update();
+}
+async function addFiles(files) {
+  let first = null;
+  let skipped = 0;
+  for (const file of files) {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 20*1024*1024) { skipped++; continue; }
+    const url = URL.createObjectURL(file);
+    const photo = new Image();
+    photo.src = url;
+    try { await photo.decode(); } catch { URL.revokeObjectURL(url); skipped++; continue; }
+    const button = document.createElement('button');
+    button.className = 'thumb';
+    button.type = 'button';
+    button.setAttribute('aria-label','Preview '+file.name);
+    button.title = file.name;
+    const thumb = new Image();
+    thumb.src = url;
+    thumb.alt = '';
+    button.append(thumb);
+    const item = {photo,button};
+    images.push(item);
+    button.addEventListener('click',() => select(item));
+    if (!first) first = item;
+    button.setAttribute('aria-pressed','false');
+    get('uploads').append(button);
+  }
+  if (first) select(first);
+  get('status').textContent = skipped ? skipped+' image(s) could not be loaded. Use PNG, JPEG or WebP up to 20 MB.' : '';
+}
+const drop = get('drop');
+drop.addEventListener('click',() => get('files').click());
+get('files').addEventListener('change',event => {
+  addFiles(Array.from(event.target.files));
+  event.target.value = '';
+});
+drop.addEventListener('dragover',event => {event.preventDefault(); drop.classList.add('over');});
+drop.addEventListener('dragleave',() => drop.classList.remove('over'));
+drop.addEventListener('drop',event => {
+  event.preventDefault();
+  drop.classList.remove('over');
+  addFiles(Array.from(event.dataTransfer.files));
+});
+for (const key of Object.keys(palette)) get(key).addEventListener('click',() => {
+  finish = key;
+  for (const option of Object.keys(palette)) get(option).setAttribute('aria-pressed', String(option === key));
+  update();
+});
+for (const id of ['zoom','contrast']) get(id).addEventListener('input',update);
+canvas.addEventListener('pointerdown',event => {
+  if (!selected || pointer || event.button !== 0) return;
+  pointer = {id:event.pointerId,x:event.clientX,y:event.clientY};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener('pointermove',event => {
+  if (pointer?.id !== event.pointerId) return;
+  const ratio = 1000/canvas.getBoundingClientRect().width;
+  offsetX = Math.max(-500,Math.min(500,offsetX+(event.clientX-pointer.x)*ratio));
+  offsetY = Math.max(-500,Math.min(500,offsetY+(event.clientY-pointer.y)*ratio));
+  pointer.x = event.clientX;
+  pointer.y = event.clientY;
+  update();
+});
+canvas.addEventListener('lostpointercapture',() => { pointer = null; });
+get('reset').addEventListener('click',() => {select(null); get('silver').click();});
+get('export').addEventListener('click',() => {
+  draw();
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'disc-preview.png';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  });
+});
+function updateMessage() {
+  const pin = get('pin').value.trim();
+  const lines = [
+    'Hi! I’m interested in a custom artwork disc in a clear jewel case.',
+    'Delivery PIN code: ' + (pin || '[your PIN code]'),
+    'Could you confirm shipping, turnaround and the next step for my artwork?'
+  ];
+  get('message').value = lines.join('\n');
+  get('order-status').textContent = '';
+}
+get('pin').addEventListener('input', updateMessage);
+get('order-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const message = get('message');
+  try {
+    await navigator.clipboard.writeText(message.value);
+    get('order-status').textContent = 'Enquiry copied.';
+  } catch {
+    message.focus();
+    message.select();
+    get('order-status').textContent = 'Message selected. Use your device’s copy command.';
+  }
+});
+updateMessage();
+draw();
+get('hero-disc').getContext('2d').drawImage(canvas,0,0);
+</script>
+</html>
