@@ -102,12 +102,37 @@ figure,.studio,.order {box-shadow:inset -2px -2px #7a807b,inset 2px 2px #fff,6px
 @media(max-width:550px) {header{height:auto;min-height:68px;gap:10px;flex-wrap:wrap;padding-block:9px}nav{gap:12px}}
 header,main,footer {width:80%;max-width:none;padding-inline:0;margin-inline:auto}
 @media(max-width:700px) {header,main,footer {width:calc(100% - 32px)}}
+
+[hidden]{display:none!important}
+body:not([data-theme]),body[data-theme="classic"]{
+  background-image:radial-gradient(#52677435 .6px,transparent .6px),linear-gradient(126deg,#f0eee9 7%,#e9e5f3 26%,#e4eff5 44%,#e7f1e4 60%,#f4ede2 76%,#f2e7ea 94%);
+  background-size:5px 5px,100% 100%;
+}
+.window-title{background:linear-gradient(100deg,#25375c 10%,#464773 60%,#705879 83%,#416477);gap:8px}
+.window-actions{display:flex;gap:3px;margin-left:auto;flex:none}
+.window-actions button,.window-dock button{font:bold 15px "Courier New",monospace;background:#e4e2de;color:#1b2535;border:1px solid #394655;box-shadow:inset 1px 1px #fff,inset -1px -1px #939897}
+.window-actions button{width:30px;height:27px;padding:0}
+.order > .window-title{grid-column:1/-1}
+.editions{background:var(--panel);color:var(--ink);border:1px solid #f6f6eb;box-shadow:inset -2px -2px #7a807b,inset 2px 2px #fff,6px 7px #151e2633;margin-bottom:22px}
+.edition-body{padding:clamp(16px,3vw,34px)}
+.edition-body p{margin:0 0 16px}
+.edition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.edition-card{min-width:0;padding:12px;background:linear-gradient(145deg,#f4f1e9,#e5e8ed);border:1px solid #a0a1a6}
+.edition-card canvas{width:100%;max-width:245px;height:auto;display:block;margin:auto;aspect-ratio:1}
+.edition-card h3{font:700 18px "Courier New",monospace;margin:5px 0 9px}
+.edition-card button{margin-bottom:4px}
+.window-dock{position:sticky;bottom:0;margin:22px auto 0;width:80%;background:#deded8;padding:8px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;border:1px solid #757a78}
+.window-dock button{padding:6px 8px}
+.desktop-window.minimized > :not(.window-title),.desktop-window.closed{display:none}
+.desktop-window.minimized{display:block;padding:4px}
+@media(max-width:700px){.edition-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}.order > .window-title{grid-column:1}.window-dock{width:calc(100% - 32px)}}
 </style>
-<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand"><span aria-hidden="true">◎</span>Studio Curio</div><nav><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
+<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand"><span aria-hidden="true">◎</span>Studio Curio</div><nav><a href="#editions">Shop</a><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
 <main>
-<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Art on the<br>shiny side.</h1><p>Your photo, sketch or original cover art, burned into the reflective data side of a disc and housed in a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure><div class="window-title">▣ &nbsp; Jewel Case Preview <span aria-hidden="true">▭ ▣</span></div><div class="case"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><figcaption>Concept mockup · clear jewel case</figcaption></figure></section>
-<section class="studio" id="studio">
-<div class="window-title studio-title">◉ &nbsp; Disc Designer <span aria-hidden="true">▣</span></div><div class="controls">
+<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Art on the<br>shiny side.</h1><p>Your photo, sketch or original cover art, burned into the reflective data side of a disc and housed in a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure id="jewel-case" class="desktop-window"><div class="window-title">▣ &nbsp; Jewel Case Preview</div><div class="case"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><figcaption>Concept mockup · clear jewel case</figcaption></figure></section>
+<section class="editions desktop-window" id="editions"><div class="window-title">◈ &nbsp; Sample Etches</div><div class="edition-body"><h2>Shop sample etches</h2><p>Choose a design and prepare an order enquiry for a disc in a clear jewel case.</p><div class="edition-grid" id="edition-grid"></div></div></section>
+<section class="studio desktop-window" id="studio">
+<div class="window-title studio-title">◉ &nbsp; Disc Designer</div><div class="controls">
 <h2>Make it yours</h2>
 <button class="drop" id="drop" type="button"><strong>Drop images or browse files</strong><small>PNG, JPEG or WebP · up to 20 MB each</small></button>
 <input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
@@ -120,7 +145,8 @@ header,main,footer {width:80%;max-width:none;padding-inline:0;margin-inline:auto
 </div>
 <div class="preview"><h2>Live disc preview</h2><canvas id="disc" width="1000" height="1000" role="img" aria-label="Preview of artwork burned onto a reflective disc"></canvas><p>Drag to position your artwork. The visible pattern changes with the light.</p></div>
 </section>
-<section id="order" class="order" aria-labelledby="order-title">
+<section id="order" class="order desktop-window" aria-labelledby="order-title">
+<div class="window-title">▤ &nbsp; Order Enquiry</div>
 <div>
 <h2 id="order-title">Custom disc in a clear jewel case</h2>
 
@@ -129,7 +155,7 @@ header,main,footer {width:80%;max-width:none;padding-inline:0;margin-inline:auto
 <div>
 <h2>Prepare an order enquiry</h2>
 <p class="muted">Copy your message and attach your artwork or downloaded preview when ordering opens.</p>
-<form id="order-form">
+<p id="edition-selection" aria-live="polite">Custom artwork</p><form id="order-form">
 <label for="pin">Delivery PIN code <span>(optional)</span></label>
 <input id="pin" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" title="Enter a six-digit Indian PIN code" placeholder="6-digit PIN code">
 <label for="message">Order message</label>
@@ -140,7 +166,7 @@ header,main,footer {width:80%;max-width:none;padding-inline:0;margin-inline:auto
 </div>
 </section>
 </main>
-<footer><a href="#">◎ &nbsp; Studio Curio</a><span>Artwork stays in your browser until you choose to share it.</span></footer>
+<aside class="window-dock" id="window-dock" aria-label="Reopen windows" hidden></aside><footer><a href="#">◎ &nbsp; Studio Curio</a><span>Artwork stays in your browser until you choose to share it.</span></footer>
 <script>
 const get = id => document.getElementById(id);
 const themeSelect = get('theme');
@@ -162,7 +188,9 @@ const artwork = document.createElement('canvas');
 artwork.width = artwork.height = 1000;
 const ink = artwork.getContext('2d', {willReadFrequently:true});
 const images = [];
-const palette = {gold:['#fae5ad','#b78c46','#e0be75'],silver:['#eee8e0','#9babae','#dbcdca']};
+const palette = {gold:['#fae5ad','#b78c46','#e0be75'],silver:['#f3dce8','#d5bcec','#c5dced','#d8edce','#fbebc7','#d5cbe8']};
+const editions = [{id:'afterimage',name:'Afterimage'},{id:'orbit',name:'Orbit Study'},{id:'signal',name:'Signal Grid'}];
+let edition = null;
 let selected = null;
 let finish = 'silver';
 let offsetX = 0;
@@ -177,7 +205,25 @@ function ring() {
   path.arc(500,500,60,0,2*Math.PI);
   return path;
 }
-function sampleArt() {
+function sampleArt(design = 'afterimage') {
+  if (design !== 'afterimage') {
+    ink.strokeStyle = '#28313b';
+    ink.lineWidth = 3;
+    for (let line = 0; line < 25; line++) {
+      ink.beginPath();
+      if (design === 'orbit') {
+        ink.ellipse(500,520,110+line*13,48+line*7,line*.12,0,2*Math.PI);
+      } else {
+        for (let x=50; x<=950; x+=6) {
+          const y=280+line*17+50*Math.sin(x/80+line*.35)*Math.cos(x/230);
+          if (x===50) ink.moveTo(x,y);
+          else ink.lineTo(x,y);
+        }
+      }
+      ink.stroke();
+    }
+    return;
+  }
   ink.strokeStyle = '#25221a';
   ink.lineWidth = 2.8;
   for (let line = 0; line < 64; line++) {
@@ -202,7 +248,7 @@ function draw() {
   ctx.save();
   ctx.clip(shape,'evenodd');
   const gradient = ctx.createLinearGradient(165,20,825,975);
-  palette[finish].forEach((color,i) => gradient.addColorStop(i/2,color));
+  palette[finish].forEach((color,i) => gradient.addColorStop(i/(palette[finish].length-1),color));
   ctx.fillStyle = gradient;
   ctx.fillRect(0,0,1000,1000);
   ink.clearRect(0,0,1000,1000);
@@ -223,7 +269,7 @@ function draw() {
       pixels.data[i+3] *= 0.88 * (1-tone/255);
     }
     ink.putImageData(pixels,0,0);
-  } else sampleArt();
+  } else sampleArt(edition?.id);
   ctx.drawImage(artwork,0,0);
   for (const [radius, opacity, width] of [[472,.65,3],[460,.25,2],[109,.35,2],[88,.45,2],[62,.85,5]]) {
     ctx.beginPath();
@@ -248,6 +294,7 @@ function resetPosition() {
 }
 function select(item) {
   selected = item;
+  edition = null;
   resetPosition();
   images.forEach(image => image.button.setAttribute('aria-pressed', String(image === item)));
   update();
@@ -330,10 +377,11 @@ get('export').addEventListener('click',() => {
 function updateMessage() {
   const pin = get('pin').value.trim();
   const lines = [
-    'Hi! I’m interested in a custom artwork disc in a clear jewel case.',
+    edition ? 'Hi! I’d like to order '+edition.name+' in a clear jewel case.' : 'Hi! I’m interested in a custom artwork disc in a clear jewel case.',
     'Delivery PIN code: ' + (pin || '[your PIN code]'),
     'Could you confirm shipping, turnaround and the next step for my artwork?'
   ];
+  get('edition-selection').textContent = edition?.name ?? 'Custom artwork';
   get('message').value = lines.join('\n');
   get('order-status').textContent = '';
 }
@@ -353,5 +401,89 @@ get('order-form').addEventListener('submit', async event => {
 updateMessage();
 draw();
 get('hero-disc').getContext('2d').drawImage(canvas,0,0);
+const windows = new Map();
+const dock = get('window-dock');
+
+function setWindowState(panel, state) {
+  panel.classList.toggle('minimized', state === 'minimized');
+  panel.classList.toggle('closed', state === 'closed');
+  const controls = windows.get(panel.id);
+  controls.restore.disabled = state === 'open';
+  controls.minimize.disabled = state === 'minimized';
+  controls.dockButton.hidden = state === 'open';
+  dock.hidden = Array.from(windows.values()).every(item => item.dockButton.hidden);
+}
+
+for (const panel of document.querySelectorAll('.desktop-window')) {
+  const title = panel.querySelector('.window-title');
+  const name = title.textContent.trim().slice(1).trim();
+  const actions = document.createElement('span');
+  actions.className = 'window-actions';
+  const controls = {};
+  for (const [action, icon, state] of [['Minimize','−','minimized'],['Restore','□','open'],['Close','×','closed']]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = icon;
+    button.title = action;
+    button.setAttribute('aria-label', action+' '+name);
+    button.addEventListener('click', () => {
+      setWindowState(panel,state);
+      if (state !== 'open') controls.dockButton.focus();
+    });
+    controls[action.toLowerCase()] = button;
+    actions.append(button);
+  }
+  title.append(actions);
+  const dockButton = document.createElement('button');
+  dockButton.type = 'button';
+  dockButton.textContent = 'Open '+name;
+  dockButton.addEventListener('click', () => openWindow(panel.id));
+  controls.dockButton = dockButton;
+  dock.append(dockButton);
+  windows.set(panel.id,controls);
+  setWindowState(panel,'open');
+}
+
+function openWindow(id) {
+  const panel = get(id);
+  setWindowState(panel,'open');
+  panel.scrollIntoView({block:'start'});
+  windows.get(id).minimize.focus({preventScroll:true});
+}
+
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  const id = link.getAttribute('href').slice(1);
+  if (!windows.has(id)) continue;
+  link.addEventListener('click', () => setWindowState(get(id),'open'));
+}
+
+for (const design of editions) {
+  edition = design;
+  draw();
+  const card = document.createElement('article');
+  card.className = 'edition-card';
+  const thumbnail = document.createElement('canvas');
+  thumbnail.width = thumbnail.height = 320;
+  thumbnail.setAttribute('role','img');
+  thumbnail.setAttribute('aria-label',design.name+' disc mockup');
+  thumbnail.getContext('2d').drawImage(canvas,0,0,320,320);
+  const title = document.createElement('h3');
+  title.textContent = design.name;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'export';
+  button.textContent = 'Order this etch';
+  button.setAttribute('aria-label','Order '+design.name);
+  button.addEventListener('click', () => {
+    select(null);
+    edition = design;
+    update();
+    openWindow('order');
+  });
+  card.append(thumbnail,title,button);
+  get('edition-grid').append(card);
+}
+edition = null;
+draw();
 </script>
 </html>
