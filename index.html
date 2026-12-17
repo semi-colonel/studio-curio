@@ -71,8 +71,37 @@ input[type=range] {accent-color:var(--navy)}
 footer {display:flex;justify-content:space-between;gap:12px;align-items:center;color:#d0ded7;margin-top:20px}
 footer a {color:var(--accent);font:bold 15px monospace;text-decoration:none}
 @media(max-width:700px){.studio-title{grid-row:1}.preview{grid-row:2}.intro h1{font-size:clamp(54px,13vw,85px)}}
+
+body {font-family: "MS Sans Serif", Tahoma, Geneva, sans-serif}
+.intro h1 {font-family: "Bookman Old Style", "Palatino Linotype", Georgia, serif; font-weight:700; letter-spacing:-.075em}
+.brand,.window-title,.mast,.intro .eyebrow,figcaption,footer a {font-family:"Courier New", Courier, monospace}
+nav {align-items:center}
+nav label {font: bold 13px "Courier New", monospace; display:flex; align-items:center; gap:6px}
+nav select {font:inherit; color:var(--ink); background:var(--panel); padding:4px; border:1px solid var(--edge); box-shadow: inset 1px 1px #fff}
+body:not([data-theme]),body[data-theme="classic"] {
+  --desktop:#ebeae4; --panel:#deded8; --ink:#202127;
+  --navy:#25385f; --edge:#71746f; --accent:#f6f4e8;
+  color:var(--ink); background-image:radial-gradient(#69808a32 .6px, transparent .6px);background-size:5px 5px;
+}
+body[data-theme="workstation"] {
+  --desktop:#d2dbd1; --panel:#e0e7dc; --ink:#182e29;
+  --navy:#285851; --edge:#657e73; --accent:#e7f4bc;
+  color:var(--ink);
+}
+body[data-theme="terminal"] {
+  --desktop:#18251e; --panel:#dbe2cf; --ink:#172119;
+  --navy:#30563a; --edge:#687b60; --accent:#daf78d;
+}
+body:not([data-theme="terminal"]) .intro p,body:not([data-theme="terminal"]) footer {color:#394348}
+body:not([data-theme="terminal"]) .intro .eyebrow,body:not([data-theme="terminal"]) .brand span,body:not([data-theme="terminal"]) footer a {color:var(--navy)}
+body:not([data-theme="terminal"]) header {border-color:#929b96}
+.mast {background:var(--navy)}
+.window-title {background:linear-gradient(90deg,var(--navy),#777f90)}
+figure,.studio,.order {box-shadow:inset -2px -2px #7a807b,inset 2px 2px #fff,6px 7px #151e2633}
+.hero-link {border-color:var(--edge);box-shadow:2px 2px #151e2655}
+@media(max-width:550px) {header{height:auto;min-height:68px;gap:10px;flex-wrap:wrap;padding-block:9px}nav{gap:12px}}
 </style>
-<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand"><span aria-hidden="true">◎</span>Studio Curio</div><nav><a href="#studio">Preview</a><a href="#order">Ordering</a></nav></header>
+<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand"><span aria-hidden="true">◎</span>Studio Curio</div><nav><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
 <main>
 <section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Art on the<br>shiny side.</h1><p>Your photo, sketch or original cover art, burned into the reflective data side of a disc and housed in a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure><div class="window-title">▣ &nbsp; Jewel Case Preview <span aria-hidden="true">▭ ▣</span></div><div class="case"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><figcaption>Concept mockup · clear jewel case</figcaption></figure></section>
 <section class="studio" id="studio">
@@ -112,6 +141,19 @@ footer a {color:var(--accent);font:bold 15px monospace;text-decoration:none}
 <footer><a href="#">◎ &nbsp; Studio Curio</a><span>Artwork stays in your browser until you choose to share it.</span></footer>
 <script>
 const get = id => document.getElementById(id);
+const themeSelect = get('theme');
+try {
+  const savedTheme = localStorage.getItem('studio-curio-theme');
+  if (Array.from(themeSelect.options).some(option => option.value === savedTheme)) {
+    themeSelect.value = savedTheme;
+  }
+} catch {}
+document.body.dataset.theme = themeSelect.value;
+themeSelect.addEventListener('change', () => {
+  document.body.dataset.theme = themeSelect.value;
+  try { localStorage.setItem('studio-curio-theme', themeSelect.value); } catch {}
+});
+
 const canvas = get('disc');
 const ctx = canvas.getContext('2d');
 const artwork = document.createElement('canvas');
