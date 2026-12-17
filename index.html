@@ -36,12 +36,47 @@ figcaption{color:#eee1cd;text-align:center;margin-top:24px}
 input[type=range]{accent-color:#782a25}.status{color:#782a25}
 button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#782a25}
 @media(max-width:700px){.intro{grid-template-columns:1fr;min-height:auto;gap:24px;padding:32px 0}.intro h1{font-size:clamp(58px,15vw,88px)}figure{padding:22px 22px 12px}}
+
+:root {
+  --desktop: #172930;
+  --panel: #e0dfd5;
+  --ink: #141a1d;
+  --navy: #233754;
+  --edge: #626763;
+  --accent: #dffa91;
+}
+body {background: var(--desktop); color: #f3f1e9; font-family: Tahoma, Verdana, sans-serif}
+.mast {background: #101c21; color: #d7e0cf; border-bottom: 1px solid #475962}
+header {border-color:#526167}
+.brand {font: bold 26px monospace; letter-spacing:-.06em}
+.brand span {color:var(--accent)}
+.intro h1 {font: 850 clamp(55px,8vw,112px)/.94 Tahoma,Verdana,sans-serif;letter-spacing:-.095em}
+.intro .eyebrow {color:var(--accent)}
+.intro p {color:#d1ded9}
+figure,.studio,.order {color:var(--ink);background:var(--panel);border:1px solid #f6f6eb;box-shadow:inset -2px -2px #7a807b,inset 2px 2px #fff,7px 8px #102025}
+figure {padding:4px 4px 12px}
+.window-title {background:linear-gradient(90deg,#213655,#385978);color:#fff;padding:7px 9px;font:bold 14px monospace;display:flex;align-items:center;justify-content:space-between}
+.studio-title {grid-column:1/-1}
+.case {margin:32px auto 20px;width:80%;transform:rotate(-5deg);background:linear-gradient(142deg,#627b86,#263741 65%,#828e89)}
+figcaption {color:#364449;margin:8px 0 0;letter-spacing:.05em}
+.controls,.order {background:var(--panel)}
+.preview {background:radial-gradient(ellipse,#f6f1e1,#aabeb6)}
+.drop,.drop.over,.drop:hover,.order input,.order textarea {background:#f4f3e9;border-color:#686f67;color:var(--ink);border-radius:0}
+.drop strong,.preview h2,.status {color:var(--navy)}
+.options button,.reset,.export,.options button[aria-pressed=true] {border-radius:0;border:1px solid var(--edge);box-shadow:inset 1px 1px #fff,inset -1px -1px #859080;color:var(--ink)}
+.export,.options button[aria-pressed=true] {background:var(--accent)}
+.hero-link {box-shadow:2px 2px #091317;border:1px solid #a9bf69}
+button:focus-visible,a:focus-visible,input:focus-visible {outline-color:#498aab}
+input[type=range] {accent-color:var(--navy)}
+footer {display:flex;justify-content:space-between;gap:12px;align-items:center;color:#d0ded7;margin-top:20px}
+footer a {color:var(--accent);font:bold 15px monospace;text-decoration:none}
+@media(max-width:700px){.studio-title{grid-row:1}.preview{grid-row:2}.intro h1{font-size:clamp(54px,13vw,85px)}}
 </style>
 <div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand"><span aria-hidden="true">◎</span>Studio Curio</div><nav><a href="#studio">Preview</a><a href="#order">Ordering</a></nav></header>
 <main>
-<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Art on the<br>shiny side.</h1><p>Your photo, sketch or original cover art, burned into the reflective data side of a disc and housed in a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure><div class="case"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><figcaption>Concept mockup · clear jewel case</figcaption></figure></section>
+<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Art on the<br>shiny side.</h1><p>Your photo, sketch or original cover art, burned into the reflective data side of a disc and housed in a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure><div class="window-title">▣ &nbsp; Jewel Case Preview <span aria-hidden="true">▭ ▣</span></div><div class="case"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><figcaption>Concept mockup · clear jewel case</figcaption></figure></section>
 <section class="studio" id="studio">
-<div class="controls">
+<div class="window-title studio-title">◉ &nbsp; Disc Designer <span aria-hidden="true">▣</span></div><div class="controls">
 <h2>Make it yours</h2>
 <button class="drop" id="drop" type="button"><strong>Drop images or browse files</strong><small>PNG, JPEG or WebP · up to 20 MB each</small></button>
 <input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
@@ -74,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#782a25}
 </div>
 </section>
 </main>
-<footer>Artwork stays in your browser until you choose to share it.</footer>
+<footer><a href="#">◎ &nbsp; Studio Curio</a><span>Artwork stays in your browser until you choose to share it.</span></footer>
 <script>
 const get = id => document.getElementById(id);
 const canvas = get('disc');
