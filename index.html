@@ -169,11 +169,29 @@ body:not([data-theme]),body[data-theme="classic"]{
 .insert-case{box-sizing:border-box;position:relative;display:grid;place-items:center;width:min(100%,240px);aspect-ratio:1.12;padding:6px 6px 6px 12%;margin:5px 0 12px;background:linear-gradient(90deg,#787e87 0 9%,#fff8 9% 11%,#ced4d7 11%);border:2px solid #92969f;box-shadow:inset 0 0 0 2px #fff8}
 .insert-case img,.insert-case span{position:absolute;inset:5px 5px 5px 12%;width:calc(88% - 5px);height:calc(100% - 10px);object-fit:contain;background:#faf7ed}
 .insert-case span{display:grid;place-items:center;text-align:center;font-size:12px}
+
+.edition-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.edition-card .export{display:inline-block;text-decoration:none}
+.custom-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.product-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.product-body canvas{width:min(100%,460px);height:auto;display:block;margin:auto}
+.product-body h1{font:700 clamp(27px,5vw,65px)/1.1 var(--pixel-font);margin:.4em 0}
+body[data-shop-page] main{padding-top:24px}
+@media(max-width:950px){.edition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.product-body{grid-template-columns:1fr}}
+@media(max-width:380px){.edition-grid{grid-template-columns:1fr}}
 </style>
-<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand">Studio Curio</div><nav><a href="#editions">Shop</a><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
+<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand">Studio Curio</div><nav><a href="./#editions">Shop Themes</a><a href="?theme=custom">Custom</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
 <main>
-<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Burned<br>with heart.</h1><p>Your favourite photo or artwork, burned onto a reflective disc and tucked into a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure id="jewel-case" class="desktop-window"><div class="window-title">▣ &nbsp; Jewel Case Preview</div><div class="case-stage turn-stage" id="case-stage" tabindex="0" role="group" aria-label="Rotate jewel case with left and right arrow keys"><div class="case-model" id="case-model"><div class="case case-front"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><div class="case-back" aria-hidden="true"></div><div class="case-spine case-spine-left" aria-hidden="true"></div><div class="case-spine case-spine-right" aria-hidden="true"></div></div></div><figcaption>Clear jewel case mockup · drag to turn</figcaption></figure></section>
-<section class="editions desktop-window" id="editions"><div class="window-title">◈ &nbsp; Sample Etches</div><div class="edition-body"><h2>Shop sample etches</h2><p>Choose a design and prepare an order enquiry for a disc in a clear jewel case.</p><div class="edition-grid" id="edition-grid"></div></div></section>
+<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Burned<br>with heart.</h1><p>Your favourite photo or artwork, burned onto a reflective disc and tucked into a clear jewel case.</p><a class="export hero-link" href="?theme=custom">Try your artwork</a></div><figure id="jewel-case" class="desktop-window"><div class="window-title">▣ &nbsp; Jewel Case Preview</div><div class="case-stage turn-stage" id="case-stage" tabindex="0" role="group" aria-label="Rotate jewel case with left and right arrow keys"><div class="case-model" id="case-model"><div class="case case-front"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><div class="case-back" aria-hidden="true"></div><div class="case-spine case-spine-left" aria-hidden="true"></div><div class="case-spine case-spine-right" aria-hidden="true"></div></div></div><figcaption>Clear jewel case mockup · drag to turn</figcaption></figure></section>
+<section class="editions desktop-window" id="editions"><div class="window-title">◈ &nbsp; Shop Themes</div><div class="edition-body"><h2>Pick a theme</h2><p>Choose a ready-made design or make a disc with your own artwork.</p><div class="edition-grid" id="edition-grid"></div></div></section>
+<section class="editions desktop-window" id="product" hidden aria-labelledby="product-title">
+<div class="window-title">◈ &nbsp; Theme Details</div>
+<div class="edition-body product-body">
+<canvas id="product-disc" width="1000" height="1000" role="img"></canvas>
+<div><a href="./#editions">Back to Shop Themes</a><h1 id="product-title"></h1><p id="product-description"></p><p>One etched disc in a clear jewel case.</p><button class="export" type="button" id="product-order">Enquire about this theme</button></div>
+</div>
+</section>
 <section class="studio desktop-window" id="studio">
 <div class="window-title studio-title">◉ &nbsp; Disc Designer</div><div class="controls">
 <h2>Make it yours</h2>
@@ -203,7 +221,7 @@ body:not([data-theme]),body[data-theme="classic"]{
 <h2>Prepare an order enquiry</h2>
 <p class="muted">Copy your message and attach your artwork or downloaded preview when ordering opens.</p>
 <p id="edition-selection" aria-live="polite">Custom artwork</p>
-<button type="button" id="custom-order" class="reset" hidden>Switch to custom order</button>
+<a href="?theme=custom" id="custom-order" hidden>Switch to custom order</a>
 <form id="order-form">
 <fieldset id="case-options">
 <legend>Customize your jewel case</legend>
@@ -251,7 +269,11 @@ artwork.width = artwork.height = 1000;
 const ink = artwork.getContext('2d', {willReadFrequently:true});
 const images = [];
 const palette = {gold:['#fae5ad','#b78c46','#e0be75'],silver:['#f3dce8','#d5bcec','#c5dced','#d8edce','#fbebc7','#d5cbe8']};
-const editions = [{id:'afterimage',name:'Afterimage'},{id:'orbit',name:'Orbit Study'},{id:'signal',name:'Signal Grid'}];
+const editions = [
+  {id:'spiral',name:'Spiral',description:'An unbroken line winds outward from the centre of the disc.'},
+  {id:'tiles',name:'Tiles',description:'Alternating geometric tiles form a repeating pattern across the disc.'},
+  {id:'grids',name:'Grids',description:'Overlapping horizontal and vertical lines create a layered grid.'}
+];
 let edition = null;
 let selected = null;
 let finish = 'silver';
@@ -267,42 +289,43 @@ function ring() {
   path.arc(500,500,60,0,2*Math.PI);
   return path;
 }
-function sampleArt(design = 'afterimage') {
-  if (design !== 'afterimage') {
-    ink.strokeStyle = '#28313b';
-    ink.lineWidth = 3;
-    for (let line = 0; line < 25; line++) {
-      ink.beginPath();
-      if (design === 'orbit') {
-        ink.ellipse(500,520,110+line*13,48+line*7,line*.12,0,2*Math.PI);
-      } else {
-        for (let x=50; x<=950; x+=6) {
-          const y=280+line*17+50*Math.sin(x/80+line*.35)*Math.cos(x/230);
-          if (x===50) ink.moveTo(x,y);
-          else ink.lineTo(x,y);
-        }
-      }
-      ink.stroke();
-    }
-    return;
-  }
-  ink.strokeStyle = '#25221a';
-  ink.lineWidth = 2.8;
-  for (let line = 0; line < 64; line++) {
+function sampleArt(design = 'spiral') {
+  ink.strokeStyle = '#252b36';
+  ink.fillStyle = '#252b36';
+  ink.lineWidth = 3;
+  if (design === 'spiral') {
     ink.beginPath();
-    for (let x = 0; x <= 1000; x += 5) {
-      const y = 320 + line * 9 + Math.sin(x/115 + line/12) * (43 + line*1.7) + Math.cos(x/232 - line/17)*74;
-      if (x === 0) ink.moveTo(x,y);
+    for (let step = 0; step <= 2200; step++) {
+      const angle = step * Math.PI / 50;
+      const radius = 66 + step * .19;
+      const x = 500 + radius * Math.cos(angle);
+      const y = 500 + radius * Math.sin(angle);
+      if (step === 0) ink.moveTo(x,y);
       else ink.lineTo(x,y);
     }
     ink.stroke();
+  } else if (design === 'tiles') {
+    for (let row=0; row<13; row++) {
+      for (let col=0; col<13; col++) {
+        const x=col*80, y=row*80;
+        ink.strokeRect(x+4,y+4,72,72);
+        for (let inset=14; inset<35; inset+=8) {
+          if ((row+col)%2===0) ink.strokeRect(x+inset,y+inset,80-2*inset,80-2*inset);
+          else ink.fillRect(x+inset,y+16,3,48);
+        }
+      }
+    }
+  } else {
+    for (let i=0; i<=1000; i+=25) {
+      ink.beginPath();
+      const offset = Math.sin(i/120)*42;
+      ink.moveTo(i,0);
+      ink.lineTo(i+offset,1000);
+      ink.moveTo(0,i);
+      ink.lineTo(1000,i-offset);
+      ink.stroke();
+    }
   }
-  ink.fillStyle = '#33281b';
-  ink.textAlign = 'center';
-  ink.font = 'bold 67px Georgia';
-  ink.fillText('AFTERIMAGE',500,237);
-  ink.font = '20px system-ui';
-  ink.fillText('O P T I C A L   S E S S I O N S',500,276);
 }
 function draw() {
   ctx.clearRect(0,0,1000,1000);
@@ -526,7 +549,7 @@ function updateMessage() {
   const insertRequest = updateInsert();
   const pin = get('pin').value.trim();
   const lines = [
-    edition ? 'Hi! I’d like to order '+edition.name+' in a clear jewel case.' : 'Hi! I’m interested in a custom artwork disc in a clear jewel case.',
+    edition ? 'Hi! I’d like to order the '+edition.name+' theme in a clear jewel case.' : 'Hi! I’m interested in a custom artwork disc in a clear jewel case.',
     insertRequest,
     'Delivery PIN code: ' + (pin || '[your PIN code]'),
     'Could you confirm the total, shipping, turnaround and the next step for my artwork?'
@@ -538,10 +561,6 @@ function updateMessage() {
 get('pin').addEventListener('input', updateMessage);
 get('want-insert').addEventListener('change', updateMessage);
 get('insert-source').addEventListener('change', updateMessage);
-get('custom-order').addEventListener('click', () => {
-  edition = null;
-  update();
-});
 get('insert-file').addEventListener('change', async event => {
   const file = event.target.files[0];
   const change = ++coverUpload;
@@ -646,33 +665,52 @@ for (const link of document.querySelectorAll('a[href^="#"]')) {
   link.addEventListener('click', () => setWindowState(get(id),'open'));
 }
 
-for (const design of editions) {
-  edition = design;
-  draw();
-  const card = document.createElement('article');
-  card.className = 'edition-card';
-  const thumbnail = document.createElement('canvas');
-  thumbnail.width = thumbnail.height = 320;
-  thumbnail.setAttribute('role','img');
-  thumbnail.setAttribute('aria-label',design.name+' disc mockup');
-  thumbnail.getContext('2d').drawImage(canvas,0,0,320,320);
-  const title = document.createElement('h3');
-  title.textContent = design.name;
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'export';
-  button.textContent = 'Order this etch';
-  button.setAttribute('aria-label','Order '+design.name);
-  button.addEventListener('click', () => {
-    select(null);
+const requestedTheme = new URLSearchParams(location.search).get('theme');
+const product = editions.find(design => design.id === requestedTheme);
+if (product || requestedTheme === 'custom') {
+  const custom = !product;
+  document.body.dataset.shopPage = custom ? 'custom' : product.id;
+  document.querySelector('.intro').hidden = true;
+  get('editions').hidden = true;
+  get('studio').hidden = !custom;
+  document.title = (custom ? 'Custom Disc Designer' : product.name) + ' | Studio Curio';
+  if (product) {
+    edition = product;
+    draw();
+    get('product-title').textContent = product.name;
+    get('product-description').textContent = product.description;
+    get('product-disc').setAttribute('aria-label',product.name+' disc mockup');
+    get('product-disc').getContext('2d').drawImage(canvas,0,0);
+    get('product').hidden = false;
+    get('product-order').addEventListener('click', () => openWindow('order'));
+  }
+  updateMessage();
+} else {
+  for (const design of editions) {
     edition = design;
-    update();
-    openWindow('order');
-  });
-  card.append(thumbnail,title,button);
-  get('edition-grid').append(card);
+    draw();
+    const card = document.createElement('article');
+    card.className = 'edition-card';
+    const thumbnail = document.createElement('canvas');
+    thumbnail.width = thumbnail.height = 320;
+    thumbnail.setAttribute('role','img');
+    thumbnail.setAttribute('aria-label',design.name+' disc mockup');
+    thumbnail.getContext('2d').drawImage(canvas,0,0,320,320);
+    const title = document.createElement('h3');
+    title.textContent = design.name;
+    const link = document.createElement('a');
+    link.href = '?theme='+design.id;
+    link.className = 'export';
+    link.textContent = 'View '+design.name;
+    card.append(thumbnail,title,link);
+    get('edition-grid').append(card);
+  }
+  const customCard = document.createElement('article');
+  customCard.className = 'edition-card custom-card';
+  customCard.innerHTML = '<h3>Custom</h3><p>Use your own photo or artwork.</p><a class="export" href="?theme=custom">Open Disc Designer</a>';
+  get('edition-grid').append(customCard);
+  edition = null;
+  draw();
 }
-edition = null;
-draw();
 </script>
 </html>
