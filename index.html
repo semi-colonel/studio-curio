@@ -158,6 +158,17 @@ body:not([data-theme]),body[data-theme="classic"]{
 .light-controls .move-art input{width:auto;margin:0}
 .disc-stage.positioning{touch-action:none;cursor:move}
 @media(max-width:700px){.disc-stage{width:min(83%,350px)}}
+
+#case-options{min-width:0;width:100%;margin:0 0 10px;padding:12px;border:1px solid var(--edge)}
+#case-options legend{font-family:var(--pixel-font);font-size:14px;padding:0 5px}
+#case-options .insert-toggle{display:flex;align-items:center;gap:8px}
+#case-options input[type=checkbox]{width:auto;margin:0}
+#insert-editor{margin-top:12px}
+#insert-source,#insert-file{max-width:100%;margin:4px 0 10px}
+#insert-file{width:100%}
+.insert-case{box-sizing:border-box;position:relative;display:grid;place-items:center;width:min(100%,240px);aspect-ratio:1.12;padding:6px 6px 6px 12%;margin:5px 0 12px;background:linear-gradient(90deg,#787e87 0 9%,#fff8 9% 11%,#ced4d7 11%);border:2px solid #92969f;box-shadow:inset 0 0 0 2px #fff8}
+.insert-case img,.insert-case span{position:absolute;inset:5px 5px 5px 12%;width:calc(88% - 5px);height:calc(100% - 10px);object-fit:contain;background:#faf7ed}
+.insert-case span{display:grid;place-items:center;text-align:center;font-size:12px}
 </style>
 <div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand">Studio Curio</div><nav><a href="#editions">Shop</a><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
 <main>
@@ -191,7 +202,22 @@ body:not([data-theme]),body[data-theme="classic"]{
 <div>
 <h2>Prepare an order enquiry</h2>
 <p class="muted">Copy your message and attach your artwork or downloaded preview when ordering opens.</p>
-<p id="edition-selection" aria-live="polite">Custom artwork</p><form id="order-form">
+<p id="edition-selection" aria-live="polite">Custom artwork</p>
+<button type="button" id="custom-order" class="reset" hidden>Switch to custom order</button>
+<form id="order-form">
+<fieldset id="case-options">
+<legend>Customize your jewel case</legend>
+<label class="insert-toggle"><input id="want-insert" type="checkbox"> Add a printed front insert</label>
+<div id="insert-editor" hidden>
+<p class="muted">Your artwork printed on heavyweight matte photo paper, inside the clear front cover.</p>
+<label for="insert-source">Cover artwork</label>
+<select id="insert-source"><option value="same">Use my disc artwork</option><option value="upload">Upload a different image</option></select>
+<div id="insert-upload" hidden><label for="insert-file">Choose cover image</label><input id="insert-file" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<p id="insert-status" class="status" role="status"></p>
+<figure class="insert-case"><img id="insert-art" alt="Artwork inside the jewel case front cover" hidden><span id="insert-placeholder">Your front cover preview</span></figure>
+<p class="muted">If you use a different cover image, attach that original file with your enquiry.</p>
+</div>
+</fieldset>
 <label for="pin">Delivery PIN code <span>(optional)</span></label>
 <input id="pin" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" title="Enter a six-digit Indian PIN code" placeholder="6-digit PIN code">
 <label for="message">Order message</label>
@@ -478,18 +504,77 @@ get('export').addEventListener('click',() => {
     setTimeout(() => URL.revokeObjectURL(url),1000);
   });
 });
+let coverArtwork = '';
+let coverUpload = 0;
+function updateInsert() {
+  const custom = !edition;
+  const enabled = custom && get('want-insert').checked;
+  const separate = get('insert-source').value === 'upload';
+  get('case-options').hidden = !custom;
+  get('custom-order').hidden = custom;
+  get('insert-editor').hidden = !enabled;
+  get('insert-upload').hidden = !separate;
+  const src = separate ? coverArtwork : selected?.photo.src;
+  const preview = get('insert-art');
+  if (src && preview.getAttribute('src') !== src) preview.src = src;
+  if (!src) preview.removeAttribute('src');
+  preview.hidden = !src;
+  get('insert-placeholder').hidden = Boolean(src);
+  return enabled ? (separate ? 'Please include a printed matte front insert using my separate cover artwork.' : 'Please include a printed matte front insert using my disc artwork.') : '';
+}
 function updateMessage() {
+  const insertRequest = updateInsert();
   const pin = get('pin').value.trim();
   const lines = [
     edition ? 'Hi! I’d like to order '+edition.name+' in a clear jewel case.' : 'Hi! I’m interested in a custom artwork disc in a clear jewel case.',
+    insertRequest,
     'Delivery PIN code: ' + (pin || '[your PIN code]'),
-    'Could you confirm shipping, turnaround and the next step for my artwork?'
+    'Could you confirm the total, shipping, turnaround and the next step for my artwork?'
   ];
   get('edition-selection').textContent = edition?.name ?? 'Custom artwork';
-  get('message').value = lines.join('\n');
+  get('message').value = lines.filter(Boolean).join('\n');
   get('order-status').textContent = '';
 }
 get('pin').addEventListener('input', updateMessage);
+get('want-insert').addEventListener('change', updateMessage);
+get('insert-source').addEventListener('change', updateMessage);
+get('custom-order').addEventListener('click', () => {
+  edition = null;
+  update();
+});
+get('insert-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  const change = ++coverUpload;
+  const status = get('insert-status');
+  if (coverArtwork) URL.revokeObjectURL(coverArtwork);
+  coverArtwork = '';
+  status.textContent = '';
+  updateMessage();
+  if (!file) return;
+  if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) {
+    status.textContent = 'Choose a PNG, JPEG or WebP up to 20 MB.';
+    event.target.value = '';
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const photo = new Image();
+  photo.src = url;
+  try {
+    await photo.decode();
+    if (change !== coverUpload) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+    coverArtwork = url;
+    updateMessage();
+  } catch {
+    URL.revokeObjectURL(url);
+    if (change === coverUpload) {
+      status.textContent = 'This image could not be opened.';
+      event.target.value = '';
+    }
+  }
+});
 get('order-form').addEventListener('submit', async event => {
   event.preventDefault();
   const message = get('message');
