@@ -130,20 +130,38 @@ body:not([data-theme]),body[data-theme="classic"]{
 .light-controls{width:min(100%,420px);margin:0 auto;padding:8px 0}
 .light-controls label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
 .light-controls input{display:block}
-.preview canvas{transform:perspective(850px) rotateY(var(--view-angle,0deg))}
+
 
 :root {--pixel-font: "Silkscreen", "Courier New", monospace}
 .intro h1 {font-family:var(--pixel-font);font-weight:700;font-size:clamp(35px,5.25vw,78px);line-height:1.02;letter-spacing:-.065em}
 .brand,.mast,.window-title,.intro .eyebrow,figcaption,h2,h3,strong,b,.drop strong,.edition-card h3,.row label,.label,.order label,.light-controls label,.export,nav label,footer a {font-family:var(--pixel-font)}
 .brand {font-size:clamp(16px,2.2vw,27px);white-space:nowrap}
-body .brand .brand-wordmark {color:inherit;margin:0}
-body .brand .disc-letter {display:inline-block;color:inherit;font:1.04em/1 "DejaVu Sans",sans-serif;vertical-align:-.04em;margin:0}
 .window-title,.export {line-height:1.4}
 @media(max-width:700px){.intro h1{font-size:clamp(35px,9.8vw,65px)}}
+
+.turn-stage{perspective:800px;touch-action:pan-y;cursor:grab}
+.turn-stage:active{cursor:grabbing}
+.case-stage{width:80%;max-width:420px;aspect-ratio:1.13;margin:32px auto 20px}
+.case-model,.disc-model{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.case-model{transform:rotateX(7deg) rotateY(var(--turn,-20deg)) rotateZ(-4deg)}
+.case-model .case-front,.case-back,.case-spine,.disc-back,.disc-model canvas{position:absolute;inset:0;backface-visibility:hidden}
+.case-model .case-front{transform:translateZ(5px);width:100%;margin:0;max-width:none}
+.case-back{transform:rotateY(180deg) translateZ(5px);border:2px solid #b9c8d0;background:repeating-linear-gradient(90deg,#d7e4ed44 0 2px,transparent 2px 4px) left/9% 100% no-repeat,linear-gradient(135deg,#a2b4c4,#495b66 55%,#81948e);box-shadow:inset 0 0 0 4px #fff4}
+.case-spine{left:calc(50% - 5px);right:auto;width:10px;background:repeating-linear-gradient(0deg,#788993 0 2px,#bac8ce 2px 4px)}
+.case-spine-left{left:-5px;transform:rotateY(-90deg)}
+.case-spine-right{left:calc(100% - 5px);transform:rotateY(90deg)}
+.disc-stage{width:min(100%,470px);aspect-ratio:1;align-self:center}
+.disc-model{transform:rotateX(5deg) rotateY(var(--turn,0deg))}
+.disc-model canvas{width:100%;height:100%;touch-action:inherit;cursor:inherit}
+.disc-back{inset:2.6%;border-radius:50%;transform:rotateY(180deg);background:radial-gradient(circle,transparent 0 6.2%,#acacaf 6.4%,#e4e3df 7%,#c9c8c4 9%,#edebe4 11%,#cecdca 65%,#f1f0ed 70%)}
+.light-controls .move-art{justify-content:flex-start;align-items:center;gap:6px;margin:8px 0}
+.light-controls .move-art input{width:auto;margin:0}
+.disc-stage.positioning{touch-action:none;cursor:move}
+@media(max-width:700px){.disc-stage{width:min(83%,350px)}}
 </style>
-<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand" role="img" aria-label="Studio Curio"><span class="brand-wordmark" aria-hidden="true">Studi<span class="disc-letter">◎</span> Curi<span class="disc-letter">◎</span></span></div><nav><a href="#editions">Shop</a><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
+<div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand">Studio Curio</div><nav><a href="#editions">Shop</a><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
 <main>
-<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Art on the<br>shiny side.</h1><p>Your photo, sketch or original cover art, burned into the reflective data side of a disc and housed in a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure id="jewel-case" class="desktop-window"><div class="window-title">▣ &nbsp; Jewel Case Preview</div><div class="case"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><figcaption>Concept mockup · clear jewel case</figcaption></figure></section>
+<section class="intro"><div><p class="eyebrow">CUSTOM DISC ART</p><h1>Art on the<br>shiny side.</h1><p>Your photo, sketch or original cover art, burned into the reflective data side of a disc and housed in a clear jewel case.</p><a class="export hero-link" href="#studio">Try your artwork</a></div><figure id="jewel-case" class="desktop-window"><div class="window-title">▣ &nbsp; Jewel Case Preview</div><div class="case-stage turn-stage" id="case-stage" tabindex="0" role="group" aria-label="Rotate jewel case with left and right arrow keys"><div class="case-model" id="case-model"><div class="case case-front"><canvas id="hero-disc" width="1000" height="1000" role="img" aria-label="Illustrated optical disc inside a clear jewel case"></canvas></div><div class="case-back" aria-hidden="true"></div><div class="case-spine case-spine-left" aria-hidden="true"></div><div class="case-spine case-spine-right" aria-hidden="true"></div></div></div><figcaption>Clear jewel case mockup · drag to turn</figcaption></figure></section>
 <section class="editions desktop-window" id="editions"><div class="window-title">◈ &nbsp; Sample Etches</div><div class="edition-body"><h2>Shop sample etches</h2><p>Choose a design and prepare an order enquiry for a disc in a clear jewel case.</p><div class="edition-grid" id="edition-grid"></div></div></section>
 <section class="studio desktop-window" id="studio">
 <div class="window-title studio-title">◉ &nbsp; Disc Designer</div><div class="controls">
@@ -157,10 +175,10 @@ body .brand .disc-letter {display:inline-block;color:inherit;font:1.04em/1 "Deja
 <div class="row"><label for="contrast">Contrast <output id="contrast-value">100%</output></label><input type="range" id="contrast" min="60" max="220" value="100"></div>
 <div class="actions"><button class="export" id="export">Download PNG</button><button class="reset" id="reset">Reset preview</button></div>
 </div>
-<div class="preview"><h2>Live disc preview</h2><canvas id="disc" width="1000" height="1000" role="img" aria-label="Preview of artwork burned onto a reflective disc"></canvas><div class="light-controls">
+<div class="preview"><h2>Live disc preview</h2><div class="disc-stage turn-stage" id="disc-stage"><div class="disc-model" id="disc-model"><canvas id="disc" width="1000" height="1000" role="img" aria-label="Preview of artwork burned onto a reflective disc"></canvas><div class="disc-back" aria-hidden="true"></div></div></div><div class="light-controls">
 <label for="light-angle">Viewing angle <output id="light-value" for="light-angle">0°</output></label>
-<input type="range" id="light-angle" min="-65" max="65" value="0">
-<p>Move the slider to see the reflection shift. Drag the disc to position your artwork. This is a simulated preview.</p>
+<input type="range" id="light-angle" min="-180" max="180" value="0">
+<label class="move-art" for="move-art"><input type="checkbox" id="move-art"> Reposition artwork</label><p>Drag or swipe to turn the disc. Use Reposition artwork to move your image. This is a simulated preview.</p>
 </div></div>
 </section>
 <section id="order" class="order desktop-window" aria-labelledby="order-title">
@@ -265,7 +283,7 @@ function draw() {
   const shape = ring();
   ctx.save();
   ctx.clip(shape,'evenodd');
-  const angle = Number(get('light-angle').value);
+  const angle = Math.sin(Number(get('light-angle').value) * Math.PI / 180) * 65;
   const radians = (55 + angle) * Math.PI / 180;
   const dx = Math.cos(radians) * 545;
   const dy = Math.sin(radians) * 545;
@@ -381,7 +399,7 @@ for (const key of Object.keys(palette)) get(key).addEventListener('click',() => 
 });
 for (const id of ['zoom','contrast']) get(id).addEventListener('input',update);
 canvas.addEventListener('pointerdown',event => {
-  if (!selected || pointer || event.button !== 0) return;
+  if (!get('move-art').checked || !selected || pointer || event.button !== 0) return;
   pointer = {id:event.pointerId,x:event.clientX,y:event.clientY};
   canvas.setPointerCapture(event.pointerId);
 });
@@ -398,10 +416,50 @@ canvas.addEventListener('lostpointercapture',() => { pointer = null; });
 function setViewingAngle() {
   const angle = Number(get('light-angle').value);
   get('light-value').textContent = angle + '°';
-  canvas.style.setProperty('--view-angle', angle * .72 + 'deg');
+  get('disc-model').style.setProperty('--turn', angle + 'deg');
   update();
 }
-get('light-angle').addEventListener('input',setViewingAngle); 
+get('light-angle').addEventListener('input',setViewingAngle);
+const artworkMode = get('move-art');
+artworkMode.addEventListener('change', () => {
+  get('disc-stage').classList.toggle('positioning', artworkMode.checked);
+  if (artworkMode.checked) {
+    get('light-angle').value = 0;
+    setViewingAngle();
+  }
+});
+function wrapAngle(angle) {
+  return ((Math.round(angle) + 180) % 360 + 360) % 360 - 180;
+}
+function enableTurn(stage, getAngle, turn, canDrag = () => true) {
+  let gesture;
+  stage.addEventListener('pointerdown', event => {
+    if (!canDrag() || gesture || event.button !== 0) return;
+    gesture = {id:event.pointerId, x:event.clientX, angle:getAngle()};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId) return;
+    turn(wrapAngle(gesture.angle + (event.clientX - gesture.x) * 1.35));
+  });
+  stage.addEventListener('lostpointercapture', () => {gesture = undefined;});
+}
+let caseAngle = -20;
+function turnCase(angle) {
+  caseAngle = angle;
+  get('case-model').style.setProperty('--turn', angle + 'deg');
+}
+const caseStage = get('case-stage');
+enableTurn(caseStage, () => caseAngle, turnCase);
+caseStage.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  turnCase(wrapAngle(caseAngle + (event.key === 'ArrowRight' ? 15 : -15)));
+});
+enableTurn(get('disc-stage'), () => Number(get('light-angle').value), angle => {
+  get('light-angle').value = angle;
+  setViewingAngle();
+}, () => !artworkMode.checked); 
 get('reset').addEventListener('click',() => {
   get('light-angle').value = 0;
   setViewingAngle();
