@@ -219,7 +219,7 @@ body[data-shop-page] main{padding-top:24px}
 </div>
 <div>
 <h2>Prepare an order enquiry</h2>
-<p class="muted">Copy your message and attach your artwork or downloaded preview when ordering opens.</p>
+<p class="muted" id="order-instructions">Copy your message and attach your artwork or downloaded preview when ordering opens.</p>
 <p id="edition-selection" aria-live="polite">Custom artwork</p>
 <a href="?theme=custom" id="custom-order" hidden>Switch to custom order</a>
 <form id="order-form">
@@ -552,7 +552,7 @@ function updateMessage() {
     edition ? 'Hi! I’d like to order the '+edition.name+' theme in a clear jewel case.' : 'Hi! I’m interested in a custom artwork disc in a clear jewel case.',
     insertRequest,
     'Delivery PIN code: ' + (pin || '[your PIN code]'),
-    'Could you confirm the total, shipping, turnaround and the next step for my artwork?'
+    edition ? 'Could you confirm availability, total price, shipping and turnaround?' : 'Could you confirm the total, shipping, turnaround and the next step for my artwork?'
   ];
   get('edition-selection').textContent = edition?.name ?? 'Custom artwork';
   get('message').value = lines.filter(Boolean).join('\n');
@@ -676,6 +676,8 @@ if (product || requestedTheme === 'custom') {
   document.title = (custom ? 'Custom Disc Designer' : product.name) + ' | Studio Curio';
   if (product) {
     edition = product;
+    get('order-title').textContent = product.name+' in a clear jewel case';
+    get('order-instructions').textContent = 'Copy your enquiry to ask about availability, shipping and turnaround.';
     draw();
     get('product-title').textContent = product.name;
     get('product-description').textContent = product.description;
