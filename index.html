@@ -126,6 +126,10 @@ body:not([data-theme]),body[data-theme="classic"]{
 .desktop-window.minimized > :not(.window-title),.desktop-window.closed{display:none}
 .desktop-window.minimized{display:block;padding:4px}
 @media(max-width:700px){.edition-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}.order > .window-title{grid-column:1}.window-dock{width:calc(100% - 32px)}}
+.light-controls{width:min(100%,420px);margin:0 auto;padding:8px 0}
+.light-controls label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.light-controls input{display:block}
+.preview canvas{transform:perspective(850px) rotateY(var(--view-angle,0deg))}
 </style>
 <div class="mast">STUDIO CURIO / OPTICAL OBJECTS</div><header><div class="brand"><span aria-hidden="true">◎</span>Studio Curio</div><nav><a href="#editions">Shop</a><a href="#studio">Preview</a><a href="#order">Ordering</a><label for="theme">Theme <select id="theme"><option value="classic">Classic</option><option value="workstation">Workstation</option><option value="terminal">Terminal</option></select></label></nav></header>
 <main>
@@ -143,7 +147,11 @@ body:not([data-theme]),body[data-theme="classic"]{
 <div class="row"><label for="contrast">Contrast <output id="contrast-value">100%</output></label><input type="range" id="contrast" min="60" max="220" value="100"></div>
 <div class="actions"><button class="export" id="export">Download PNG</button><button class="reset" id="reset">Reset preview</button></div>
 </div>
-<div class="preview"><h2>Live disc preview</h2><canvas id="disc" width="1000" height="1000" role="img" aria-label="Preview of artwork burned onto a reflective disc"></canvas><p>Drag to position your artwork. The visible pattern changes with the light.</p></div>
+<div class="preview"><h2>Live disc preview</h2><canvas id="disc" width="1000" height="1000" role="img" aria-label="Preview of artwork burned onto a reflective disc"></canvas><div class="light-controls">
+<label for="light-angle">Viewing angle <output id="light-value" for="light-angle">0°</output></label>
+<input type="range" id="light-angle" min="-65" max="65" value="0">
+<p>Move the slider to see the reflection shift. Drag the disc to position your artwork. This is a simulated preview.</p>
+</div></div>
 </section>
 <section id="order" class="order desktop-window" aria-labelledby="order-title">
 <div class="window-title">▤ &nbsp; Order Enquiry</div>
@@ -247,7 +255,11 @@ function draw() {
   const shape = ring();
   ctx.save();
   ctx.clip(shape,'evenodd');
-  const gradient = ctx.createLinearGradient(165,20,825,975);
+  const angle = Number(get('light-angle').value);
+  const radians = (55 + angle) * Math.PI / 180;
+  const dx = Math.cos(radians) * 545;
+  const dy = Math.sin(radians) * 545;
+  const gradient = ctx.createLinearGradient(500-dx,500-dy,500+dx,500+dy);
   palette[finish].forEach((color,i) => gradient.addColorStop(i/(palette[finish].length-1),color));
   ctx.fillStyle = gradient;
   ctx.fillRect(0,0,1000,1000);
@@ -270,7 +282,19 @@ function draw() {
     }
     ink.putImageData(pixels,0,0);
   } else sampleArt(edition?.id);
+  ctx.save();
+  ctx.globalAlpha = 1 - Math.abs(angle) * .006;
   ctx.drawImage(artwork,0,0);
+  ctx.restore();
+  const highlight = ctx.createLinearGradient(500-dx,500-dy,500+dx,500+dy);
+  const center = .5 + angle / 205;
+  highlight.addColorStop(0,'#ffffff00');
+  highlight.addColorStop(center-.16,'#ffffff00');
+  highlight.addColorStop(center,'#ffffff85');
+  highlight.addColorStop(center+.16,'#ffffff00');
+  highlight.addColorStop(1,'#ffffff00');
+  ctx.fillStyle = highlight;
+  ctx.fillRect(0,0,1000,1000);
   for (const [radius, opacity, width] of [[472,.65,3],[460,.25,2],[109,.35,2],[88,.45,2],[62,.85,5]]) {
     ctx.beginPath();
     ctx.arc(500,500,radius,0,2*Math.PI);
@@ -361,7 +385,19 @@ canvas.addEventListener('pointermove',event => {
   update();
 });
 canvas.addEventListener('lostpointercapture',() => { pointer = null; });
-get('reset').addEventListener('click',() => {select(null); get('silver').click();});
+function setViewingAngle() {
+  const angle = Number(get('light-angle').value);
+  get('light-value').textContent = angle + '°';
+  canvas.style.setProperty('--view-angle', angle * .72 + 'deg');
+  update();
+}
+get('light-angle').addEventListener('input',setViewingAngle); 
+get('reset').addEventListener('click',() => {
+  get('light-angle').value = 0;
+  setViewingAngle();
+  select(null);
+  get('silver').click();
+});
 get('export').addEventListener('click',() => {
   draw();
   canvas.toBlob(blob => {
